@@ -1,0 +1,45 @@
+
+<html>
+<head>
+<title>Event Registration</title>
+<style>
+body{text-align:center;font-family:Arial;background:#eee}
+form{background:white;padding:20px;width:300px;margin:auto}
+input,select,button{padding:10px;margin:8px;width:90%}
+button{background:blue;color:white;border:0}
+</style>
+</head>
+<body>
+
+<h2>EVENT REGISTRATION</h2>
+<p>Register for our college event</p>
+
+<form onsubmit="register(event)">
+<input type="text" placeholder="Enter Your Name" required>
+
+<input type="email" placeholder="Enter Email" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<select required>
+<option value="">Select Event</option>
+<option>Technical Event</option>
+<option>Workshop</option>
+<option>Cultural Event</option>
+</select>
+
+<button type="submit">Register</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+function register(e){
+e.preventDefault();
+document.getElementById("result").innerHTML=
+"Registration Successful!";
+}
+</script>
+
+</body>
+</html>

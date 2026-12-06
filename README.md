@@ -79,9 +79,10 @@ document.getElementById("result").innerHTML=
 
 ```
 # OUTPUT:
-![alt text](<Screenshot 2026-12-03 225901.png>)
 
-![alt text](<Screenshot 2026-12-03 230716.png>)
+![alt text](<Screenshot 2026-12-06 205457.png>)
+
+![alt text](<Screenshot 2026-12-06 205517.png>)
 
 # RESULT:
 The program to design, develop and deploy a web application for event registration is completed successfully.

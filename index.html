@@ -1,45 +1,223 @@
 
+<!DOCTYPE html>
 <html>
 <head>
-<title>Event Registration</title>
-<style>
-body{text-align:center;font-family:Arial;background:#eee}
-form{background:white;padding:20px;width:300px;margin:auto}
-input,select,button{padding:10px;margin:8px;width:90%}
-button{background:blue;color:white;border:0}
-</style>
+    <title>Event Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #263c58;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background-color: #17283d;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .events {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .event {
+            background-color: white;
+            width: 250px;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .event img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .register {
+            background-color: white;
+            width: 350px;
+            max-width: 85%;
+            margin: 30px auto;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #263c58;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #456789;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #263c58;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
 </head>
+
 <body>
 
-<h2>EVENT REGISTRATION</h2>
-<p>Register for our college event</p>
+    <header>
+        <h1>Event Registration</h1>
+        <p>Register for Your Favourite Events</p>
+    </header>
 
-<form onsubmit="register(event)">
-<input type="text" placeholder="Enter Your Name" required>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#register">Register</a>
+    </nav>
 
-<input type="email" placeholder="Enter Email" required>
+    <div class="container" id="home">
 
-<input type="tel" placeholder="Phone Number" required>
+        <h2>Welcome to Our Events</h2>
+        <p style="text-align:center;">
+            Join our exciting events and make new memories!
+        </p>
 
-<select required>
-<option value="">Select Event</option>
-<option>Technical Event</option>
-<option>Workshop</option>
-<option>Cultural Event</option>
-</select>
+        <h2 id="events">Upcoming Events</h2>
 
-<button type="submit">Register</button>
-</form>
+        <div class="events">
 
-<p id="result"></p>
+            <div class="event">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87">
+                <h3>Tech Conference</h3>
+                <p>Date: 15 December 2026</p>
+                <p>Venue: Chennai</p>
+            </div>
 
-<script>
-function register(e){
-e.preventDefault();
-document.getElementById("result").innerHTML=
-"Registration Successful!";
-}
-</script>
+            <div class="event">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4">
+                <h3>Workshop</h3>
+                <p>Date: 18 December 2026</p>
+                <p>Venue: Chennai</p>
+            </div>
+
+            <div class="event">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3">
+                <h3>Music Event</h3>
+                <p>Date: 20 December 2026</p>
+                <p>Venue: Chennai</p>
+            </div>
+
+            <div class="event">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94">
+                <h3>College Fest</h3>
+                <p>Date: 22 December 2026</p>
+                <p>Venue: Chennai</p>
+            </div>
+
+        </div>
+
+        <div class="register" id="register">
+
+            <h2>Event Registration Form</h2>
+
+            <form onsubmit="registerEvent(event)">
+
+                <input type="text" id="name"
+                placeholder="Enter Your Name" required>
+
+                <input type="email" id="email"
+                placeholder="Enter Your Email" required>
+
+                <input type="tel" id="phone"
+                placeholder="Enter Your Phone Number"
+                pattern="[0-9]{10}" required>
+
+                <select id="event" required>
+                    <option value="">Select Event</option>
+                    <option>Tech Conference</option>
+                    <option>Workshop</option>
+                    <option>Music Event</option>
+                    <option>College Fest</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Register Now</button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Created by Thoufeeq Ahmed</p>
+        <p>Event Registration Web Application</p>
+    </footer>
+
+    <script>
+
+        function registerEvent(e) {
+
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let selectedEvent = document.getElementById("event").value;
+
+            document.getElementById("message").innerHTML =
+                "Thank you " + name +
+                "! Your registration for " +
+                selectedEvent + " is successful.";
+
+            e.target.reset();
+
+        }
+
+    </script>
 
 </body>
 </html>

@@ -31,48 +31,16 @@ Figma
 # CODE:
 ```
 
+    <!DOCTYPE html>
 <html>
 <head>
-<title>Event Registration</title>
-<style>
-body{text-align:center;font-family:Arial;background:#eee}
-form{background:white;padding:20px;width:300px;margin:auto}
-input,select,button{padding:10px;margin:8px;width:90%}
-button{background:blue;color:white;border:0}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="globals.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<h2>EVENT REGISTRATION</h2>
-<p>Register for our college event</p>
-
-<form onsubmit="register(event)">
-<input type="text" placeholder="Enter Your Name" required>
-
-<input type="email" placeholder="Enter Email" required>
-
-<input type="tel" placeholder="Phone Number" required>
-
-<select required>
-<option value="">Select Event</option>
-<option>Technical Event</option>
-<option>Workshop</option>
-<option>Cultural Event</option>
-</select>
-
-<button type="submit">Register</button>
-</form>
-
-<p id="result"></p>
-
-<script>
-function register(e){
-e.preventDefault();
-document.getElementById("result").innerHTML=
-"Registration Successful!";
-}
-</script>
-
+<div class="image" ><img class="pexels-caleboquendo" src="img/pexels-caleboquendo-30271349-1.png" /></div>
 </body>
 </html>
 
@@ -80,9 +48,13 @@ document.getElementById("result").innerHTML=
 ```
 # OUTPUT:
 
-![alt text](<Screenshot 2026-12-06 205457.png>)
+<img width="1908" height="1068" alt="Screenshot 2026-12-12 191731" src="https://github.com/user-attachments/assets/c4b9b304-30f8-426b-ba07-0cafcb94261a" />
 
-![alt text](<Screenshot 2026-12-06 205517.png>)
+
+
+<img width="1907" height="1065" alt="Screenshot 2026-12-12 191739" src="https://github.com/user-attachments/assets/ae87e277-145d-4389-b98a-768c870188bb" />
+
+
 
 # RESULT:
 The program to design, develop and deploy a web application for event registration is completed successfully.
